@@ -1,0 +1,61 @@
+<div class="container hidden" id="successCard">
+    <div style="font-size: 3rem;">🎉</div>
+    <h1>It's a Date! 🥰</h1>
+    <p>You're my <b>Perfect</b> match.</p>
+    
+    <div id="countdown">
+        <div class="time-box"><span id="days">00</span><span class="time-label">Days</span></div>
+        <div class="time-box"><span id="hours">00</span><span class="time-label">Hrs</span></div>
+        <div class="time-box"><span id="mins">00</span><span class="time-label">Mins</span></div>
+        <div class="time-box"><span id="secs">00</span><span class="time-label">Secs</span></div>
+    </div>
+
+    <div id="coupon" style="margin-top: 25px; padding: 20px; border: 2px dashed #fff; border-radius: 15px; background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3)); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -10px; right: -10px; background: white; color: #ff4d6d; padding: 5px 15px; transform: rotate(15deg); font-weight: bold; font-size: 0.7rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1);">VIP ACCESS</div>
+        <span style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; color: white; display: block; margin-bottom: 5px;">Valentine's Special</span>
+        <h2 style="color: white; margin: 5px 0; font-size: 1.5rem;">🛍️ SHOPPING SPREE</h2>
+        <p style="font-size: 0.8rem; color: #eee; margin-bottom: 15px;">Valid for: A brand new outfit & unlimited smiles.</p>
+        <button onclick="alert('Screenshot this! This is your official voucher for our shopping date. 💳💖')" 
+                style="font-size: 0.8rem; padding: 10px 20px; background: white; color: #ff4d6d; border-radius: 50px; cursor: pointer; font-weight: bold;">
+            CLAIM VOUCHER
+        </button>
+    </div>
+
+    <div style="font-size: 2rem; margin-top: 20px;">✨🌹✨</div>
+</div>
+
+<script>
+    // Add this Confetti function to your existing <script> section
+    function throwConfetti() {
+        for(let i=0; i<100; i++) {
+            const confetti = document.createElement('div');
+            confetti.innerText = ['🌸','✨','💖','💎','🛍️'][Math.floor(Math.random()*5)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-20px';
+            confetti.style.fontSize = Math.random() * 20 + 10 + 'px';
+            confetti.style.zIndex = '100';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+
+            const animation = confetti.animate([
+                { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0, .9, .57, 1)'
+            });
+
+            animation.onfinish = () => confetti.remove();
+        }
+    }
+
+    // Update your yesBtn event listener to call throwConfetti()
+    yesBtn.addEventListener('click', () => {
+        document.getElementById('mainCard').classList.add('hidden');
+        document.getElementById('successCard').classList.remove('hidden');
+        throwConfetti(); // This makes the emojis fly!
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    });
+</script>
